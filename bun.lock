@@ -6,7 +6,7 @@
       "name": "acornmc-org",
       "devDependencies": {
         "@luminescent/icons-qwik": "^0.1.2",
-        "@luminescent/ui": "^7.2.1",
+        "@luminescent/ui": "^7.2.2",
         "@luminescent/ui-qwik": "7.0.0",
         "@qwik.dev/core": "^2.0.0-rc.6",
         "@qwik.dev/router": "^2.0.0-rc.6",
@@ -116,7 +116,7 @@
 
     "@luminescent/icons-qwik": ["@luminescent/icons-qwik@0.1.2", "", {}, "sha512-HDKTxsR/vasxzj6qS18rTTdlmZjM6oqNr46TuX1wJMEAdwaQ47nDTq9WyAd5b8DA3qzOJeX8VnVZhHSOKlbCng=="],
 
-    "@luminescent/ui": ["@luminescent/ui@7.2.1", "", {}, "sha512-k18uBYX3BHaqOxjgssjVzSVAZzGH2QvYnkFKIEpXiT163J/ps++ji7/Z6veJ66J4YlbjuT1TpWBLq5/OBWjs9Q=="],
+    "@luminescent/ui": ["@luminescent/ui@7.2.2", "", {}, "sha512-QAtQgtz/Of38mBAWt6pr0hK030Y8fjxFCTyktQgA4lmbDawkMFVNUZ/AmI0d2KhNMXUYt2b3XnCkH8cfiTUjfg=="],
 
     "@luminescent/ui-qwik": ["@luminescent/ui-qwik@7.0.0", "", { "peerDependencies": { "@luminescent/ui": "7.2.0" } }, "sha512-XnsAsC8RLrkziniXv5/yymKVRtDfFAZJ8eae2KNDjocvUfMTROIg1vkSShsUvqBS4Sfajj8gC5gWxoN2Mx87/A=="],
 

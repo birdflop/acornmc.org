@@ -41,3 +41,18 @@ lerna-debug.log*
 # Yarn
 .yarn/*
 !.yarn/releases
+
+# Local environment, Wrangler state and private keys
+.env.*
+!.env.example
+!.env.*.example
+!.env.template
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
+*.p12
+*.pfx
+*.key
+*.jks
+*.keystore
