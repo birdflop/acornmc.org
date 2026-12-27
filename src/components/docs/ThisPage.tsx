@@ -44,7 +44,7 @@ export const OnThisPage = component$(({ readOnly }: { readOnly?: boolean }) => {
 
   const githubEditRoute = makeEditPageUrl(url.pathname);
 
-  const editUrl = `https://github.com/saboooor/acornmc.org/tree/qwik-v2/src/routes/${githubEditRoute}`;
+  const editUrl = `https://github.com/birdflop/acornmc.org/tree/qwik-v2/src/routes/${githubEditRoute}`;
 
   const useActiveItem = (itemIds: string[]) => {
     const activeId = useSignal<string | null>(null);
@@ -109,7 +109,7 @@ export const OnThisPage = component$(({ readOnly }: { readOnly?: boolean }) => {
             </a>
             <a
               class="lum-btn lum-bg-transparent whitespace-normal"
-              href="https://github.com/saboooor/acornmc.org/issues/new/choose"
+              href="https://github.com/birdflop/acornmc.org/issues/new/choose"
               rel="noopener"
               target="_blank"
             >
