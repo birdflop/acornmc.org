@@ -90,7 +90,7 @@ export const MenuItems = component$(
                 <Link
                   href={item.href}
                   class={{
-                    'lum-btn lum-bg-transparent': true,
+                    'lum-btn lum-bg-transparent w-full min-w-0 text-left wrap-break-word whitespace-normal': true,
                     'lum-btn-p-1 rounded-lum-1 text-sm': level > 0,
                     'text-lum-accent!': item.href === pathname,
                   }}
@@ -119,7 +119,7 @@ export const MenuItems = component$(
                   onClick$={onClick$}
                   aria-current={item.href === pathname ? 'page' : undefined}
                 >
-                  <span class="flex-1">{item.text}</span>
+                  <span class="min-w-0 flex-1">{item.text}</span>
                   {item.href === pathname && (
                     <span class="bg-lum-accent m-1 h-2 w-2 rounded-full" />
                   )}

@@ -7,11 +7,13 @@ import {
 } from './feed';
 import { buildMenu, searchGuides } from './index';
 import { filterDocsAudience } from './docs-audience';
+import { markdownItems } from './guides';
 
 describe('static handbook compatibility', () => {
   it('builds the versioned feed directly from the Markdown guides', () => {
     const feed = getDocsFeed();
     const metadata = getDocsMetadata();
+    expect(markdownItems).toEqual(metadata);
     expect(feed.version).toBe(1);
     expect(feed.pages.map((page) => page.path).sort()).toEqual(
       Object.keys(metadata).sort()
