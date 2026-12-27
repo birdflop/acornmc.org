@@ -44,7 +44,7 @@ export const OnThisPage = component$(({ readOnly }: { readOnly?: boolean }) => {
 
   const githubEditRoute = makeEditPageUrl(url.pathname);
 
-  const editUrl = `https://github.com/saboooor/acornmc.org/tree/qwik-v2/src/routes/${githubEditRoute}`;
+  const editUrl = `https://github.com/birdflop/acornmc.org/tree/qwik-v2/src/routes/${githubEditRoute}`;
 
   const useActiveItem = (itemIds: string[]) => {
     const activeId = useSignal<string | null>(null);
@@ -53,7 +53,7 @@ export const OnThisPage = component$(({ readOnly }: { readOnly?: boolean }) => {
       $(() => {
         const visible = itemIds.filter((id) => {
           const element = document.getElementById(id);
-          return element && element.getBoundingClientRect().top <= 160;
+          return element && element.getBoundingClientRect().top <= 184;
         });
         activeId.value = visible.at(-1) || itemIds[0] || null;
       })
@@ -65,15 +65,19 @@ export const OnThisPage = component$(({ readOnly }: { readOnly?: boolean }) => {
   const activeId = useActiveItem(contentHeadings.map((h) => h.id));
 
   return (
-    <aside class="lum-card lum-grad-bg-gray-900/50 markdown fixed inset-y-24 right-12 z-[40] hidden w-1/6 px-0 pt-14 pb-0 backdrop-blur-lg sm:px-6 xl:flex">
+    <aside
+      aria-label="Page information"
+      class="lum-card lum-grad-bg-lum-card-bg/80 dark:lum-grad-bg-gray-900/50 markdown fixed inset-y-24 right-12 z-[40] hidden w-1/6 overflow-y-auto overscroll-contain px-4 py-4 wrap-break-word backdrop-blur-lg xl:flex"
+    >
       {contentHeadings.length > 0 ? (
         <>
-          <h6 class="border-b border-b-gray-700 py-3">On this page</h6>
-          <div class="relative flex flex-col gap-2 overflow-y-scroll">
+          <h6 class="border-b-lum-border/25 border-b py-3">On this page</h6>
+          <div class="relative flex shrink-0 flex-col gap-2">
             {contentHeadings.map((h) => (
               <a
                 key={h.id}
                 href={`#${h.id}`}
+                aria-current={activeId.value === h.id ? 'location' : undefined}
                 class={{
                   'lum-btn lum-bg-transparent text-left text-ellipsis whitespace-normal': true,
                   'text-lum-accent!': activeId.value === h.id,
@@ -92,10 +96,10 @@ export const OnThisPage = component$(({ readOnly }: { readOnly?: boolean }) => {
 
       {!readOnly && (
         <>
-          <h6 class="border-b border-b-gray-700 py-3">More</h6>
+          <h6 class="border-b-lum-border/25 border-b py-3">More</h6>
           <div class="flex flex-col gap-2">
             <a
-              class="lum-btn lum-bg-transparent text-ellipsis"
+              class="lum-btn lum-bg-transparent whitespace-normal"
               href={editUrl}
               rel="noopener"
               target="_blank"
@@ -104,8 +108,8 @@ export const OnThisPage = component$(({ readOnly }: { readOnly?: boolean }) => {
               <span>Edit this Page</span>
             </a>
             <a
-              class="lum-btn lum-bg-transparent text-ellipsis"
-              href="https://github.com/saboooor/acornmc.org/issues/new/choose"
+              class="lum-btn lum-bg-transparent whitespace-normal"
+              href="https://github.com/birdflop/acornmc.org/issues/new/choose"
               rel="noopener"
               target="_blank"
             >

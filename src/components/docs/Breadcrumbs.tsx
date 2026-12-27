@@ -9,7 +9,7 @@ import {
 import { type ContentMenu, Link, useLocation } from '@qwik.dev/router';
 import { createBreadcrumbs } from '~/components/docs/SideBar';
 import { buildMenu } from '.';
-import { useMarkdownItems } from '~/routes/help/layout';
+import { markdownItems } from './guides';
 import ChevronDown from 'lucide-icons-qwik/icons/ChevronDown';
 import ChevronRight from 'lucide-icons-qwik/icons/ChevronRight';
 import Book from 'lucide-icons-qwik/icons/Book';
@@ -33,9 +33,13 @@ const BreadcrumbItem = component$<{
   });
 
   useOnDocument(
-    'click',
+    'pointerdown',
     $((event) => {
-      if (!event.composedPath().includes(container.value)) opened.value = false;
+      if (
+        event.target instanceof Node &&
+        !container.value?.contains(event.target)
+      )
+        opened.value = false;
     })
   );
 
@@ -50,12 +54,17 @@ const BreadcrumbItem = component$<{
         }
       }}
       onFocusOut$={(event) => {
-        if (!container.value?.contains(event.relatedTarget as Node | null)) {
+        if (
+          event.relatedTarget &&
+          !container.value?.contains(event.relatedTarget as Node)
+        ) {
           opened.value = false;
         }
       }}
     >
-      {!home && <ChevronRight class="h-4 w-4 shrink-0 text-gray-400" />}
+      {!home && (
+        <ChevronRight class="text-lum-text-secondary h-4 w-4 shrink-0" />
+      )}
       <Link
         href={item.href}
         aria-label={home ? 'Documentation home' : undefined}
@@ -91,7 +100,7 @@ const BreadcrumbItem = component$<{
             hidden={!opened.value}
             style={{ display: opened.value ? undefined : 'none' }}
             aria-labelledby={`${id}-toggle`}
-            class="lum-card lum-grad-bg-gray-900 absolute top-full left-0 mt-2 max-h-[min(24rem,60dvh)] w-80 max-w-[calc(100vw-2rem)] overflow-y-auto p-2 shadow-xl"
+            class="lum-card lum-grad-bg-lum-card-bg absolute top-full left-0 mt-2 max-h-[min(24rem,60dvh)] w-80 max-w-[calc(100vw-2rem)] overflow-y-auto p-2 shadow-xl"
           >
             {choices.map((choice) => (
               <Link
@@ -120,9 +129,8 @@ const BreadcrumbItem = component$<{
 export const Breadcrumbs = component$<{ sideMenuOpen: Signal<boolean> }>(
   ({ sideMenuOpen }) => {
     const { url } = useLocation();
-    const markdownItems = useMarkdownItems();
     const pathname = `${url.pathname.replace(/\/$/, '')}/`;
-    const menuItems = buildMenu(markdownItems.value);
+    const menuItems = buildMenu(markdownItems);
     const breadcrumbs = createBreadcrumbs(
       { text: 'Root', items: menuItems },
       pathname
@@ -130,7 +138,7 @@ export const Breadcrumbs = component$<{ sideMenuOpen: Signal<boolean> }>(
 
     return (
       <nav
-        class="lum-card lum-grad-bg-gray-900/50 lum-btn-p-2 fixed top-24 left-4 z-50 w-fit max-w-[calc(100vw-2rem)] flex-row items-center gap-1 p-2 text-sm backdrop-blur-lg lg:left-[calc(100%/6+4rem)] lg:max-w-[calc(100vw-24rem)]"
+        class="lum-card lum-grad-bg-lum-card-bg/80 dark:lum-grad-bg-gray-900/50 lum-btn-p-2 fixed top-24 left-4 z-50 w-fit max-w-[calc(100vw-2rem)] flex-row items-center gap-1 p-2 text-sm backdrop-blur-lg lg:left-[calc(100%/6+4rem)] lg:max-w-[calc(100vw-24rem)]"
         aria-label="Breadcrumb"
       >
         <button
