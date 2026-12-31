@@ -76,11 +76,12 @@ export default component$(() => {
                     </li>
                     <li>Earn $2 per chat message</li>
                     <li>
-                      Create your own chest shops. Click{' '}
-                      <Link href="/shops" class="text-blue-500 underline">
-                        here
-                      </Link>{' '}
-                      for a tutorial
+                      <Link
+                        href="/shops/"
+                        class="text-blue-700 underline dark:text-blue-300"
+                      >
+                        Create your own chest shop
+                      </Link>
                     </li>
                     <li>
                       Open common and rare crates. Earn crate keys with /vote
@@ -197,7 +198,11 @@ export default component$(() => {
             >
               <div class="flex items-center gap-4">
                 <div>
-                  <h3 class="flex items-center gap-2 text-2xl font-bold">
+                  <h3
+                    id="stray"
+                    tabIndex={-1}
+                    class="flex scroll-mt-24 items-center gap-2 text-2xl font-bold"
+                  >
                     Stray
                   </h3>
                   <p class="text-lum-text-secondary">100 votes</p>

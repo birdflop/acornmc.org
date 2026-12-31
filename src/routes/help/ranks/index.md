@@ -23,4 +23,4 @@ Zombies can only set one home, and can omit the [home name] variable in the abov
 
 ## Staff
 
-You can apply for staff on our forms page. You must be at least stray rank to apply for staff.
+You can [apply for staff](/forms/#trainee) once you reach [Stray rank](/ranks/#stray).

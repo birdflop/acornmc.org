@@ -7,7 +7,7 @@ title: Getting Started
 
 ## Rules
 
-[Click here](/help/rules/) to view our rules. Violating our rules may result in a ban. Appeal a ban on our [forms page](/forms).
+Read the [server rules](/help/rules/). Violating the rules may result in a ban. See [how to appeal a ban](/forms/#ban-appeal).
 
 ## Ranks
 
@@ -31,7 +31,7 @@ Zombies can only set one home, and can omit the `[home name]` variable in the ab
 
 ### Staff
 
-You can apply for staff on our [forms page](/forms). You must be at least stray rank to apply for staff.
+You can [apply for staff](/forms/#trainee) once you reach [Stray rank](/ranks/#stray).
 
 ## Preventing Grief
 
@@ -87,7 +87,7 @@ You can sell select items to the server shop at `/warp shop`. The server shop on
 
 ### Player Shops
 
-Players make shops with chest shops. Some shops allow you to sell to them. You can also make your own chest shop. [Click here](/shops) for a tutorial on creating your own chest shop. You can ban people from using your shops using the command `/shopban [username]`.
+Some player shops let you sell items to them. You can also [create your own chest shop](/shops/). Use `/shopban [username]` to prevent a player from using your shops.
 
 ### Jobs
 

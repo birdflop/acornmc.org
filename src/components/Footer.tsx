@@ -2,6 +2,7 @@ import { component$ } from '@qwik.dev/core';
 import { Link } from '@qwik.dev/router';
 import { SocialButtons } from './Nav';
 import { Acorn } from './Acorn';
+import { applicationForms } from './forms';
 
 export default component$(() => {
   return (
@@ -59,13 +60,13 @@ export default component$(() => {
             </h4>
             <div class="-ml-3 flex flex-col items-start gap-1">
               <a
-                href="https://goo.gl/forms/bFHaoHEduOCYTTkH3"
+                href={applicationForms.appeal}
                 class="lum-btn lum-bg-transparent hover:lum-bg-lum-card-bg rounded-lum-1"
               >
                 Ban Appeal
               </a>
               <a
-                href="https://forms.gle/a6p7hoyr2Ndv7Ym2A"
+                href={applicationForms.trainee}
                 class="lum-btn lum-bg-transparent hover:lum-bg-lum-card-bg rounded-lum-1"
               >
                 Trainee Application

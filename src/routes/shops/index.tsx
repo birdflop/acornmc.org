@@ -1,4 +1,5 @@
 import { component$ } from '@qwik.dev/core';
+import { Link } from '@qwik.dev/router';
 import { generateHead } from '~/root';
 
 // @ts-expect-error vite-imagetools
@@ -53,105 +54,114 @@ export default component$(() => {
         </div>
       </section>
       <div class="bg-bg border-lum-border/10 border-t">
-        <section class="mx-auto grid max-w-7xl grid-cols-3 justify-center gap-12 p-10 pt-20">
-          <div class="col-span-2 flex flex-col gap-6">
-            <h3 class="text-5xl font-extrabold">
+        <main class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-5 py-12 sm:px-10 lg:grid-cols-3 lg:gap-12 lg:pt-20">
+          <div class="flex min-w-0 flex-col gap-6 lg:col-span-2">
+            <h2 class="text-3xl font-extrabold sm:text-5xl">
               How to create a{' '}
-              <span
-                class="text-transparent"
-                style={{
-                  background: 'linear-gradient(135deg, #3b74ff, #7AFFEA)',
-                  backgroundClip: 'text',
-                }}
-              >
+              <span class="bg-linear-to-br from-blue-700 to-cyan-800 bg-clip-text text-transparent dark:from-blue-400 dark:to-cyan-200">
                 ChestShop
               </span>
-            </h3>
-            <ul class="text-lum-text-secondary ml-4 list-decimal">
-              <li>
-                Go to the location you would like to build the chestshop. This
-                can be in any survival world.
-              </li>
+            </h2>
+            <ol class="text-lum-text-secondary ml-5 list-decimal space-y-2">
+              <li>Choose a location for your shop in any survival world.</li>
               <li>Fill an empty chest with the item you want to sell.</li>
               <li>
-                Shift and right-click to place a sign on the chest, or place the
-                sign above the chest.
-              </li>
-              <li>Write the quantity on the second line.</li>
-              <li>
-                On the third line, type a B if you'd like people to buy items
-                from you or an S if you want people to sell items to you.
-                Include the price without a currency sign after typing the B/S.
+                Hold Shift and right-click to place a sign on the chest, or
+                place the sign above it.
               </li>
               <li>
-                Write ? on the fourth line, it will automatically be updated
-                with the name of the item when you're done.
+                Leave the first line blank. On the second line, enter the number
+                of items per trade.
               </li>
               <li>
-                Close the sign gui and you are done! The first line will
-                autofill with your name if the shop was created successfully.
+                On the third line, use <code>B</code> to let players buy from
+                you or <code>S</code> to let players sell to you. Add the price
+                without a currency symbol. For example, <code>B 100</code> lets
+                players buy the quantity on line two for $100.
               </li>
               <li>
-                (Optional) Setting a warp to your shop will help players find
-                your shop and buy from it. To create a warp, type /iwarp create
-                [warp name] [days]. You will be charged $100 per day for warp
-                maintenance. For more information on warps, please click here.
+                Enter <code>?</code> on the fourth line. Close the sign editor
+                to fill in your name and the item from the chest.
               </li>
-            </ul>
+            </ol>
+            <p class="text-lum-text-secondary">
+              To help players find your shop, you can set a warp with{' '}
+              <code>/iwarp create [name] [days]</code>. Check the{' '}
+              <Link
+                href="/help/economy/#warps"
+                class="text-blue-700 underline dark:text-blue-300"
+              >
+                warp costs and renewal details
+              </Link>{' '}
+              before you create one.
+            </p>
           </div>
-          <div class="flex flex-col gap-6">
-            <Sign class="rounded-lum w-full" />
-            <Example class="rounded-lum w-full" />
+          <div class="grid grid-cols-1 content-start items-center gap-6 sm:grid-cols-2 lg:grid-cols-1">
+            <Sign
+              class="rounded-lum mx-auto w-full max-w-sm"
+              alt="Blank first line, then 1, B 100 and a question mark on separate lines"
+            />
+            <Example
+              class="rounded-lum mx-auto w-full max-w-sm"
+              alt="Completed shop selling one netherite ingot for $100"
+            />
           </div>
-          <div class="col-span-3">
-            <h3 class="mb-6 text-5xl font-extrabold">Advanced Chestshops</h3>
+          <div class="min-w-0 lg:col-span-3">
+            <h2 class="mb-6 text-3xl font-extrabold sm:text-5xl">
+              Advanced ChestShops
+            </h2>
             <div
-              class="flex gap-3"
+              class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
               style={{
                 '--lum-border-radius': '1.5rem',
               }}
             >
               <div class="lum-card lum-grad-bg-lum-card-bg/50 p-4">
-                <Locations class="rounded-lum-4 w-full" />
-                <p class="mt-2 text-lg font-bold">Sign Locations</p>
+                <Locations
+                  class="rounded-lum-4 w-full"
+                  alt="Shop sign on a post directly above a chest"
+                />
+                <h3 class="mt-2 text-lg font-bold">Sign Locations</h3>
                 <p class="text-lum-text-secondary">
-                  You can place shop signs anywhere around the sign. The above
-                  example shows just one of the many locations you can place
-                  them.
+                  Place your sign on the chest or directly above it.
                 </p>
               </div>
               <div class="lum-card lum-grad-bg-lum-card-bg/50 p-4">
-                <Free class="rounded-lum-4 w-full" />
-                <p class="mt-2 text-lg font-bold">Free Shops</p>
+                <Free
+                  class="rounded-lum-4 w-full"
+                  alt="Sign offering one free netherite ingot"
+                />
+                <h3 class="mt-2 text-lg font-bold">Free Shops</h3>
                 <p class="text-lum-text-secondary">
-                  You can make a shop that gives items for free by typing B FREE
-                  on the third line. You can also make a donation shop where
-                  players can donate you items by typing S FREE on the third
-                  line.
+                  Use <code>B FREE</code> on line three to give away items or{' '}
+                  <code>S FREE</code> to accept donations.
                 </p>
               </div>
               <div class="lum-card lum-grad-bg-lum-card-bg/50 p-4">
-                <Bulk class="rounded-lum-4 w-full" />
-                <p class="mt-2 text-lg font-bold">Bulk Sales</p>
+                <Bulk
+                  class="rounded-lum-4 w-full"
+                  alt="Bulk shop with 128 on line two and B 1000 on line three"
+                />
+                <h3 class="mt-2 text-lg font-bold">Bulk Sales</h3>
                 <p class="text-lum-text-secondary">
-                  You can put any integer number on the quantity line. You can
-                  use this to sell multiple stacks at a time.
+                  To sell multiple stacks at once, enter the total quantity on
+                  line two. This shop sells 128 ingots for $1000 per trade.
                 </p>
               </div>
               <div class="lum-card lum-grad-bg-lum-card-bg/50 p-4">
-                <Combined class="rounded-lum-4 w-full" />
-                <p class="mt-2 text-lg font-bold">Combined Shops</p>
+                <Combined
+                  class="rounded-lum-4 w-full"
+                  alt="One netherite ingot with separate buy and sell prices"
+                />
+                <h3 class="mt-2 text-lg font-bold">Combined Shops</h3>
                 <p class="text-lum-text-secondary">
-                  You can make a buy and sell shop using just one sign. On the
-                  third line type B, then input the price that people can buy
-                  items from you for. Add a colon to separate this buy price
-                  from a sell price. Add a sell price, then add an S to signify
-                  that players can sell items to you for that amount.
+                  Use <code>B 100 : 80 S</code> on line three to let players buy
+                  for $100 or sell to you for $80.
                 </p>
               </div>
             </div>
           </div>
-        </section>
+        </main>
       </div>
     </>
   );

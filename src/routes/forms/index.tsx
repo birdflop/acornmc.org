@@ -1,4 +1,6 @@
 import { component$ } from '@qwik.dev/core';
+import { Link } from '@qwik.dev/router';
+import { applicationForms } from '~/components/forms';
 
 // @ts-expect-error vite-imagetools
 import Background from '~/components/images/forms.png?jsx&format=avif&w=1280;1920;2560;3840';
@@ -22,7 +24,7 @@ export default component$(() => {
       >
         <div
           id="hero"
-          class="flex w-full max-w-5xl flex-col items-center justify-center px-20 pt-18 text-gray-100 xl:max-w-6xl 2xl:max-w-7xl"
+          class="flex w-full max-w-5xl flex-col items-center justify-center px-4 pt-18 pb-6 text-gray-100 md:px-20 md:pb-0 xl:max-w-6xl 2xl:max-w-7xl"
         >
           <div class="relative flex flex-col gap-4 xl:gap-8">
             <div class="absolute -inset-4 rounded-4xl blur-lg backdrop-blur-md" />
@@ -43,90 +45,103 @@ export default component$(() => {
               </span>{' '}
             </h1>
           </div>
+          <nav
+            aria-label="Find a form"
+            class="mt-8 flex flex-wrap justify-center gap-2 md:hidden"
+          >
+            <a
+              href="#ban-appeal"
+              class="lum-btn lum-grad-bg-lum-input-bg/20 backdrop-blur-sm"
+            >
+              Ban appeals
+            </a>
+            <a
+              href="#trainee"
+              class="lum-btn lum-grad-bg-lum-input-bg/20 backdrop-blur-sm"
+            >
+              Trainee application
+            </a>
+          </nav>
         </div>
       </section>
       <div class="bg-bg border-lum-border/10 border-t">
-        <section class="flex w-full justify-center gap-12 p-10 pt-20">
-          <div class="flex max-w-xl flex-col gap-6">
-            <h3 class="text-5xl font-extrabold">
+        <main class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 py-12 sm:px-10 md:grid-cols-2 md:pt-20">
+          <section
+            class="flex min-w-0 flex-col items-start gap-5"
+            aria-labelledby="ban-appeal"
+          >
+            <h2
+              id="ban-appeal"
+              tabIndex={-1}
+              class="scroll-mt-20 text-4xl font-extrabold lg:text-5xl"
+            >
               Ban{' '}
-              <span
-                class="text-transparent"
-                style={{
-                  background: 'linear-gradient(135deg, #3b74ff, #7AFFEA)',
-                  backgroundClip: 'text',
-                }}
-              >
+              <span class="bg-linear-to-br from-blue-700 to-cyan-800 bg-clip-text text-transparent dark:from-blue-400 dark:to-cyan-200">
                 Appeals
               </span>
+            </h2>
+            <a
+              href={applicationForms.appeal}
+              class="lum-btn lum-grad-bg-blue-500/20 max-w-full whitespace-normal"
+            >
+              Open ban appeal form
+            </a>
+            <p class="text-lum-text-secondary">
+              Allow 1–2 days for staff to review your appeal. Please don’t send
+              reminders while you wait. If your appeal is denied, wait 7 days
+              before submitting another one.
+            </p>
+            <h3 class="text-2xl font-extrabold lg:text-3xl">
+              Why does Acorn ask for an appeal?
             </h3>
             <p class="text-lum-text-secondary">
-              Submit{' '}
-              <a
-                href="https://goo.gl/forms/bFHaoHEduOCYTTkH3"
-                class="text-blue-400 hover:text-blue-300"
-              >
-                this form
-              </a>{' '}
-              to appeal your ban. It could take 1-2 days for us to review your
-              appeal. While your appeal is being reviewed, do not remind staff
-              to check your appeal. To check the status of your ban appeal, or
-              to read other players' appeals, view this spreadsheet. If your
-              appeal is initially denied, you can re-appeal, but please wait 7
-              days before posting a new appeal.{' '}
+              Your appeal tells us why you want to return and shows that you
+              understand what went wrong. In some cases, staff also need time to
+              prepare for your return.
             </p>
-            <h3 class="text-3xl font-extrabold">
-              Why do we give appealable bans instead of tempbans?
-            </h3>
-            <p class="text-lum-text-secondary">
-              There are a few reasons to this. First, we want to see that you
-              actually are interested in returning. Only people who actually are
-              interested in returning will spend the time required to write an
-              appeal. Second, we want to make sure that the players who do
-              return understand what they did wrong. The questions we ask help
-              us assess your understanding of this. Finally, in the case of some
-              bans, we need to prepare for you to return.
-            </p>
-          </div>
-          <div class="flex max-w-xl flex-col gap-6">
-            <h3 class="text-5xl font-extrabold">
-              <span
-                class="text-transparent"
-                style={{
-                  background: 'linear-gradient(135deg, #3b74ff, #7AFFEA)',
-                  backgroundClip: 'text',
-                }}
-              >
+          </section>
+          <section
+            class="flex min-w-0 flex-col items-start gap-5"
+            aria-labelledby="trainee"
+          >
+            <h2
+              id="trainee"
+              tabIndex={-1}
+              class="scroll-mt-20 text-4xl font-extrabold lg:text-5xl"
+            >
+              <span class="bg-linear-to-br from-blue-700 to-cyan-800 bg-clip-text text-transparent dark:from-blue-400 dark:to-cyan-200">
                 Trainee
               </span>
-            </h3>
+            </h2>
+            <a
+              href={applicationForms.trainee}
+              class="lum-btn lum-grad-bg-blue-500/20 max-w-full whitespace-normal"
+            >
+              Open trainee application
+            </a>
             <p class="text-lum-text-secondary">
-              Submit{' '}
-              <a
-                href="https://forms.gle/a6p7hoyr2Ndv7Ym2A"
-                class="text-blue-400 hover:text-blue-300"
+              You must reach{' '}
+              <Link
+                href="/ranks/#stray"
+                class="text-blue-700 underline dark:text-blue-300"
               >
-                this form
-              </a>{' '}
-              to apply for the trainee position. You must be at least Stray rank
-              to apply.
+                Stray rank
+              </Link>{' '}
+              or higher before applying for staff.
             </p>
             <p class="text-lum-text-secondary">
-              Do not remind staff to check your application. You will be
-              automatically promoted when you log in if your application has
-              been accepted. If you want to change your application, resubmit
-              the form.
+              We keep applications on file and choose candidates when we need
+              staff. It can take up to two months to be accepted. If we select
+              you, you’ll be promoted automatically when you log in. We don’t
+              send rejection notices.
             </p>
             <p class="text-lum-text-secondary">
-              We don't reject staff applications, so we cannot notify you of it
-              being rejected. Instead, we place all applications into a pool.
-              When we need staff, we pick the best candidates in that pool.
-              Re-applying every month, even if it's the same application, can
-              increase your chances of being selected. It may take up to two
-              months for an application to be accepted.
+              Please don’t remind staff to check your application. To make
+              changes, submit the form again. Reapplying each month can increase
+              your chances, even if your answers stay the same.
             </p>
-          </div>
-        </section>
+          </section>
+        </main>
       </div>
     </>
   );

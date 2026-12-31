@@ -17,7 +17,7 @@ You can sell select items to the server shop at /warp shop. The server shop only
 
 ## Player Shops
 
-Players make shops with chest shops. Some shops allow you to sell to them. You can also make your own chest shop. Click here for a tutorial on creating your own chest shop. You can ban people from using your shops using the command /shopban [username].
+Some player shops let you sell items to them. You can also [create your own chest shop](/shops/). Use `/shopban [username]` to prevent a player from using your shops.
 
 ## Jobs
 
