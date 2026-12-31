@@ -1,6 +1,8 @@
 ---
 icon: 'minecraft:item/emerald'
 title: Economy
+description: Earn money through jobs and shops, pay other players and explore server services.
+keywords: chest shop, selling, heads, arenas, warps, /shopban, /pay, /warp, /iwarp, /hdb, /phead, /pvp
 ---
 
 # Making Money

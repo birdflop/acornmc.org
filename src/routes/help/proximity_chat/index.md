@@ -1,6 +1,8 @@
 ---
 icon: 'minecraft:item/goat_horn'
 title: Proximity Chat
+description: Set up PlasmoVoice to talk to nearby players in voice chat.
+keywords: mod, Fabric, Forge, installation, radius
 ---
 
 We have added the PlasmoVoice plugin to Acorn, which enables users who install the PlasmoVoice mod to talk with eachother in-game via proximity voicechat!

@@ -61,12 +61,24 @@ export function buildMenu(
 }
 
 export function searchGuides(markdownItems: MarkdownItems, query: string) {
-  const terms = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const matches = (value: string) => {
+    const text = value.toLowerCase();
+    return terms.every((term) => text.includes(term));
+  };
+  const relevance = (item: MarkdownItems[string]) => {
+    if (matches(item.title)) return 2;
+    if (item.description && matches(item.description)) return 1;
+    return 0;
+  };
   return Object.entries(markdownItems)
     .filter(([path, item]) => {
-      const haystack =
-        `${item.title} ${item.description || ''} ${item.keywords || ''} ${path}`.toLocaleLowerCase();
-      return terms.every((term) => haystack.includes(term));
+      return matches(
+        `${item.title} ${item.description || ''} ${item.keywords || ''} ${path}`
+      );
     })
-    .sort(([, a], [, b]) => a.title.localeCompare(b.title));
+    .sort(
+      ([, a], [, b]) =>
+        relevance(b) - relevance(a) || a.title.localeCompare(b.title)
+    );
 }

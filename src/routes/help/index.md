@@ -1,6 +1,8 @@
 ---
 icon: 'minecraft:item/book'
 title: Getting Started
+description: Learn the basics, from voting and ranks to getting help from staff.
+keywords: new players, beginner, ban appeal, trainee application
 ---
 
 # Getting Started

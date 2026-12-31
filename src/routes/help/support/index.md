@@ -1,6 +1,8 @@
 ---
 icon: 'minecraft:item/barrier'
 title: Support
+description: Open a ticket, contact staff on Discord or report an emergency.
+keywords: help, /ticket, @staff, raid, spam
 ---
 
 If you need attention from a staff member, you can either create a /ticket or post a message in our Discord. When both options are available, please only complete one of them. Tickets are generally resolved faster through Discord messages, and we would recommend creating only a ticket there when possible.

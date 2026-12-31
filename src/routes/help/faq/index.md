@@ -1,6 +1,8 @@
 ---
 icon: 'minecraft:item/knowledge_book'
 title: FAQ
+description: Troubleshoot render distance, chat messages, missed votes and griefing.
+keywords: Distant Horizons, Voxy, muted, voting, /votelast, /votenext
 ---
 
 ## Why is my render distance so low even though I increased it?

@@ -1,6 +1,8 @@
 ---
 icon: 'minecraft:item/feather'
 title: Suggestions
+description: Submit ideas and bug reports or check existing suggestions.
+keywords: feedback, feature request, Discord, GitHub
 ---
 
 # PLEASE DIRECT ALL SUGGESTIONS TO #SUGGESTIONS ON OUR DISCORD.

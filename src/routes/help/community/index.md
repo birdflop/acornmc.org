@@ -1,6 +1,8 @@
 ---
 icon: 'minecraft:item/cookie'
 title: Community
+description: Join Discord, share feedback and check which plugins the server uses.
+keywords: GitHub, configuration, suggestions, /pl, /tps
 ---
 
 ## Discord

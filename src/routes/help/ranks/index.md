@@ -1,6 +1,8 @@
 ---
 icon: 'minecraft:item/diamond'
 title: Ranks
+description: Check your vote total, use crate keys, spend vote points and manage homes.
+keywords: perks, staff, /votetotal, /vote, /keys, /voteshop, /fly, /sethome, /home, /homes, /delhome
 ---
 
 Vote to unlock new ranks and check your progress with `/votetotal`. The [ranks page](/ranks/) lists the votes and perks for each rank.

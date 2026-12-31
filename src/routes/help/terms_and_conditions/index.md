@@ -1,6 +1,8 @@
 ---
 icon: 'minecraft:item/written_book'
 title: Terms and Conditions
+description: Read the terms for using Acorn services and making donations.
+keywords: perks, sales, chargeback
 ---
 
 We reserve the right to remove or change, with or without notice, any perks received by donating to Acorn. If we do so, you will not be entitled to the old benefits.

@@ -102,6 +102,39 @@ ${source}`,
     expect(searchGuides(metadata, 'missing')).toEqual([]);
   });
 
+  it.each([
+    ['claims /trust', 'preventing_grief'],
+    ['golden shovel', 'preventing_grief'],
+    ['chest lock', 'preventing_grief'],
+    [' /SETHOME ', 'ranks'],
+    ['render distance', 'faq'],
+    ['/votenext', 'faq'],
+    ['voice proximity', 'proximity_chat'],
+    ['jobs', 'economy'],
+    ['chest shop', 'economy'],
+    ['bug reports', 'suggestions'],
+    ['plugins', 'community'],
+    ['/ticket', 'support'],
+    ['donation', 'terms_and_conditions'],
+    ['/cdonation', 'preventing_grief'],
+    ['chat spam', 'rules'],
+  ])('finds a player guide for %s', (query, slug) => {
+    const [result] = searchGuides(markdownItems, query);
+    expect(result?.[0]).toBe(`/help/${slug}/`);
+    expect(result?.[1].description?.trim()).toBeTruthy();
+  });
+
+  it('prefers matching titles to incidental keyword mentions', () => {
+    const metadata = {
+      '/help/community/': { title: 'Community', keywords: 'chat support' },
+      '/help/support/': { title: 'Support' },
+    };
+    expect(searchGuides(metadata, 'support').map(([href]) => href)).toEqual([
+      '/help/support/',
+      '/help/community/',
+    ]);
+  });
+
   it('filters website sections while preserving fenced marker examples', () => {
     const source =
       'Shared\n{/* audience:website */}\nWebsite\n{/* /audience */}\n{/* audience:minecraft */}\nMinecraft\n{/* /audience */}\n```md\n{/* audience:website */}\n```\n';

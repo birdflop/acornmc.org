@@ -2,6 +2,7 @@
 icon: 'minecraft:item/writable_book'
 title: Rules
 description: AcornMC server rules and allowed client modifications.
+keywords: mods, resource packs, chat, spam, advertising, grief, theft, exploits, PvP, builds, warps
 ---
 
 # Advanced Rules

@@ -109,9 +109,11 @@ export const DocsSidebar = component$<{ sideMenuOpen: Signal<boolean> }>(
             {searching ? (
               <div id="docs-search-results" class="flex flex-col gap-2">
                 <p role="status" class="text-lum-text-secondary text-sm">
-                  {results.length
-                    ? `${results.length} guides found`
-                    : 'No guides found. Try another search.'}
+                  {results.length === 1
+                    ? '1 guide found'
+                    : results.length
+                      ? `${results.length} guides found`
+                      : 'No guides found. Try another search.'}
                 </p>
                 {results.map(([href, item]) => (
                   <Link
