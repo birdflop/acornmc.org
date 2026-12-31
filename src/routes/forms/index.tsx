@@ -11,9 +11,9 @@ export default component$(() => {
     <>
       <Background
         id="bg"
-        alt="Background"
+        alt=""
         class={{
-          'fixed top-0 -z-10 h-[50lvh] w-lvw scale-105 overflow-hidden object-cover blur-none brightness-85 saturate-85 sepia-15 dark:opacity-50': true,
+          'fixed top-0 -z-10 h-[50lvh] min-h-72 w-lvw scale-105 overflow-hidden object-cover blur-none brightness-85 saturate-85 sepia-15 dark:opacity-50': true,
         }}
       />
       <section
@@ -27,7 +27,7 @@ export default component$(() => {
           class="flex w-full max-w-5xl flex-col items-center justify-center px-4 pt-18 pb-6 text-gray-100 md:px-20 md:pb-0 xl:max-w-6xl 2xl:max-w-7xl"
         >
           <div class="relative flex flex-col gap-4 xl:gap-8">
-            <div class="absolute -inset-4 rounded-4xl blur-lg backdrop-blur-md" />
+            <div class="absolute -inset-4 rounded-4xl bg-gray-950/40 blur-lg backdrop-blur-md dark:bg-transparent" />
             <h1
               class={{
                 'text-center text-6xl font-extrabold drop-shadow-lg xl:text-7xl': true,
@@ -51,13 +51,13 @@ export default component$(() => {
           >
             <a
               href="#ban-appeal"
-              class="lum-btn lum-grad-bg-lum-input-bg/20 backdrop-blur-sm"
+              class="lum-btn lum-bg-gray-950/75 hover:lum-bg-gray-800 active:lum-bg-gray-800 backdrop-blur-sm"
             >
               Ban appeals
             </a>
             <a
               href="#trainee"
-              class="lum-btn lum-grad-bg-lum-input-bg/20 backdrop-blur-sm"
+              class="lum-btn lum-bg-gray-950/75 hover:lum-bg-gray-800 active:lum-bg-gray-800 backdrop-blur-sm"
             >
               Trainee application
             </a>

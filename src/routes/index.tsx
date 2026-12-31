@@ -47,7 +47,7 @@ export default component$(() => {
     <>
       <Background
         id="bg"
-        alt="Background"
+        alt=""
         class={{
           'fixed bottom-0 -z-10 h-lvh w-lvw scale-105 overflow-hidden object-cover blur-none brightness-85 saturate-85 sepia-15 dark:opacity-50': true,
         }}
@@ -60,13 +60,13 @@ export default component$(() => {
       >
         <div
           id="hero"
-          class="flex w-full max-w-5xl flex-col items-center justify-center px-20 pt-18 text-gray-100 xl:max-w-6xl 2xl:max-w-7xl"
+          class="flex w-full max-w-5xl flex-col items-center justify-center px-4 pt-20 pb-20 text-gray-100 sm:px-10 sm:pb-6 lg:px-20 lg:pb-0 xl:max-w-6xl 2xl:max-w-7xl"
         >
           <div class="relative flex flex-col gap-4 xl:gap-8">
-            <div class="absolute -inset-4 rounded-4xl blur-lg backdrop-blur-md" />
+            <div class="absolute -inset-4 rounded-4xl bg-gray-950/40 blur-lg backdrop-blur-md dark:bg-transparent" />
             <h1
               class={{
-                'text-center text-6xl font-extrabold drop-shadow-lg xl:text-7xl': true,
+                'text-center text-5xl font-extrabold drop-shadow-lg sm:text-6xl xl:text-7xl [@media(max-height:26rem)]:text-3xl!': true,
                 'animate-in fade-in motion-safe:slide-in-from-top-16 motion-safe:duration-600': true,
               }}
             >
@@ -82,7 +82,7 @@ export default component$(() => {
               as it should be.
             </h1>
           </div>
-          <div class="mt-12 flex flex-wrap items-center justify-center gap-2">
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-2 sm:mt-12">
             <button
               type="button"
               title="Copy server address"
@@ -98,7 +98,7 @@ export default component$(() => {
                   copying.value = false;
                 }
               }}
-              class="lum-btn lum-btn-p-4 lum-grad-bg-blue-500/20 hover:lum-bg-blue-300 animate-in fade-in motion-safe:slide-in-from-top-16 text-lg backdrop-blur-sm motion-safe:duration-800"
+              class="lum-btn lum-btn-p-4 lum-bg-blue-950/75 hover:lum-bg-blue-900 active:lum-bg-blue-900 animate-in fade-in motion-safe:slide-in-from-top-16 text-lg backdrop-blur-sm motion-safe:duration-800"
             >
               <Acorn size={36} />
               <span class="flex flex-col gap-1 text-left">
@@ -130,7 +130,7 @@ export default component$(() => {
             <a
               href={discordLink}
               target="_blank"
-              class="lum-btn lum-btn-p-4 lum-grad-bg-indigo-500/20 hover:lum-bg-indigo-300 animate-in fade-in motion-safe:slide-in-from-top-16 fill-current text-lg backdrop-blur-sm motion-safe:duration-800"
+              class="lum-btn lum-btn-p-4 lum-bg-indigo-950/75 hover:lum-bg-indigo-900 active:lum-bg-indigo-900 animate-in fade-in motion-safe:slide-in-from-top-16 fill-current text-lg backdrop-blur-sm motion-safe:duration-800"
             >
               <SiDiscord size={36} />
               <span class="flex flex-col gap-1 text-left">

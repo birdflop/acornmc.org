@@ -90,8 +90,17 @@ html {
   background-color: var(--color-bg);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  * {
+    scroll-behavior: smooth;
+  }
+}
+
+#hero :is(a, button) {
+  scroll-margin-block: 5rem;
+}
+
 * {
-  scroll-behavior: smooth;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
