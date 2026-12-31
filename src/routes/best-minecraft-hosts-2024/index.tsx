@@ -55,4 +55,8 @@ export default component$(() => {
   );
 });
 
-export const head = generateHead({});
+export const head = generateHead({
+  title: 'Best Minecraft hosts of 2024 | AcornMC',
+  description:
+    'Read the AcornMC server operator’s 2024 comparison of Minecraft hosting providers, performance and pricing.',
+});

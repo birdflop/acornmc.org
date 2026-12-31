@@ -3,9 +3,9 @@ icon: 'minecraft:item/diamond'
 title: Ranks
 ---
 
-You obtain ranks on Acorn by voting. For a list of all ranks and their capabilities, please visit the ranks page. You can check your progress to a certain rank by typing /votetotal. You obtain a new rank at 10, 25, 50, 100, 250, 500, 1000, and 2000 votes.
+Vote to unlock new ranks and check your progress with `/votetotal`. The [ranks page](/ranks/) lists the votes and perks for each rank.
 
-/vote will provide you with 4 links. Click on them, provide your username, and submit your vote. Voting will give you 1 crate key, 1 vote point, and it will increase your vote total by 1. For more information on voting, click here to visit the voting page.
+Run `/vote` to get the voting links. Follow a link, enter your username and submit your vote. Voting will give you 1 crate key, 1 vote point, and it will increase your vote total by 1. See the [voting page](/vote/) for details.
 
 ## Crate Keys
 

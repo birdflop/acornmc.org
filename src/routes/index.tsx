@@ -1,4 +1,10 @@
-import { component$, useStore, useVisibleTask$ } from '@qwik.dev/core';
+import {
+  component$,
+  useSignal,
+  useStore,
+  useTask$,
+  useVisibleTask$,
+} from '@qwik.dev/core';
 import { generateHead } from '~/root';
 
 import Loader2 from 'lucide-icons-qwik/icons/Loader2';
@@ -11,30 +17,30 @@ import Why from '~/components/home/Why';
 // @ts-expect-error vite-imagetools
 import Background from '~/components/images/bg.png?jsx&format=avif&w=1280;1920;2560;3840';
 
+import {
+  copyServerAddress,
+  loadCommunityStatus,
+  serverAddress,
+  type CommunityStatus,
+} from '~/components/home/community';
+
 export default component$(() => {
-  const store = useStore({
-    online: null as boolean | null,
-    players: 0,
-    version: null as string | null,
-    discordonline: null as number | null,
-  });
+  const status = useStore<CommunityStatus>({ server: null, discord: null });
+  const address = useSignal<HTMLElement>();
+  const feedback = useSignal('');
+  const copying = useSignal(false);
 
   // oxlint-disable-next-line qwik/no-use-visible-task
-  useVisibleTask$(async () => {
-    const srvjson = await fetch('https://api.mcsrvstat.us/2/play.acornmc.org');
-    const srvdata = await srvjson.json();
-    if (!srvdata.online || srvdata.protocol == 1) {
-      store.online = false;
-    } else {
-      store.online = true;
-      store.players = srvdata.players.online;
-      store.version = srvdata.protocol_name;
-    }
-    const discordjson = await fetch(
-      'https://discord.com/api/guilds/354802944354418688/widget.json'
-    );
-    const discorddata = await discordjson.json();
-    store.discordonline = discorddata.presence_count;
+  useVisibleTask$(({ cleanup }) => {
+    cleanup(loadCommunityStatus(status));
+  });
+
+  useTask$(({ track, cleanup }) => {
+    if (!track(() => feedback.value)) return;
+    const timer = setTimeout(() => {
+      feedback.value = '';
+    }, 4000);
+    cleanup(() => clearTimeout(timer));
   });
 
   return (
@@ -78,35 +84,49 @@ export default component$(() => {
           </div>
           <div class="mt-12 flex flex-wrap items-center justify-center gap-2">
             <button
-              onClick$={() => {
-                navigator.clipboard.writeText('play.acornmc.org').catch(() => {
-                  const response = document.getElementById(
-                    'response-desktop'
-                  ) as HTMLParagraphElement;
-                  response.textContent = 'FAILED TO COPY, CHECK CONSOLE';
-                  setTimeout(
-                    () => (response.textContent = 'COPIED SUCCESSFULLY'),
-                    3000
-                  );
-                });
+              type="button"
+              title="Copy server address"
+              aria-label={`Copy server address ${serverAddress}`}
+              aria-busy={copying.value}
+              onClick$={async () => {
+                if (copying.value) return;
+                copying.value = true;
+                feedback.value = '';
+                try {
+                  feedback.value = await copyServerAddress(address.value);
+                } finally {
+                  copying.value = false;
+                }
               }}
               class="lum-btn lum-btn-p-4 lum-grad-bg-blue-500/20 hover:lum-bg-blue-300 animate-in fade-in motion-safe:slide-in-from-top-16 text-lg backdrop-blur-sm motion-safe:duration-800"
             >
               <Acorn size={36} />
               <span class="flex flex-col gap-1 text-left">
                 <span class="flex items-center gap-2 font-bold">
-                  play.acornmc.org
+                  <span ref={address} class="select-all">
+                    {serverAddress}
+                  </span>
                 </span>
                 <span class="flex items-center gap-1 text-sm">
-                  {store.online === null && (
-                    <Loader2 size={16} class="animate-spin" />
-                  )}
-                  {store.online === null && 'Click to copy ip'}
-                  {store.online && `${store.players} online - ${store.version}`}
-                  {store.online === false && 'Server offline'}
+                  {!feedback.value &&
+                    !copying.value &&
+                    status.server === null && (
+                      <Loader2
+                        size={16}
+                        aria-hidden="true"
+                        class="motion-safe:animate-spin"
+                      />
+                    )}
+                  {feedback.value ||
+                    (copying.value
+                      ? 'Copying…'
+                      : (status.server ?? 'Click to copy IP'))}
                 </span>
               </span>
             </button>
+            <span class="sr-only" role="status" aria-live="polite">
+              {feedback.value || status.server}
+            </span>
             <a
               href={discordLink}
               target="_blank"
@@ -116,10 +136,14 @@ export default component$(() => {
               <span class="flex flex-col gap-1 text-left">
                 <span class="flex items-center gap-2 font-bold">Discord</span>
                 <span class="flex items-center gap-1 text-sm">
-                  {store.discordonline === null && (
-                    <Loader2 size={16} class="animate-spin" />
+                  {status.discord === null && (
+                    <Loader2
+                      size={16}
+                      aria-hidden="true"
+                      class="motion-safe:animate-spin"
+                    />
                   )}
-                  {store.discordonline} users online
+                  {status.discord ?? 'Checking status…'}
                 </span>
               </span>
             </a>

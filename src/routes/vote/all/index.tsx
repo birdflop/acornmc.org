@@ -1,27 +1,20 @@
-import { component$, useVisibleTask$ } from '@qwik.dev/core';
-import Loader2 from 'lucide-icons-qwik/icons/Loader2';
+import { component$, useSignal, useVisibleTask$ } from '@qwik.dev/core';
+import { VoteLinks } from '~/components/vote/VoteLinks';
+import { openVoteSites } from '~/components/vote/sites';
 import { generateHead } from '~/root';
 
-export const voteLinks = [
-  'https://minecraft-server-list.com/server/413910/vote/',
-  'https://minecraftservers.org/vote/460247',
-  'https://minecraft-mp.com/server/174434/vote/',
-  'https://topminecraftservers.org/vote/29272',
-];
-
 export default component$(() => {
+  const status = useSignal('Use the links below to vote one site at a time.');
+
   // oxlint-disable-next-line qwik/no-use-visible-task
   useVisibleTask$(() => {
-    for (const link of voteLinks) {
-      window.open(link, '_blank');
-    }
+    status.value = openVoteSites();
   });
 
   return (
-    <section class="mx-auto flex min-h-svh max-w-7xl flex-col items-center justify-center gap-3 px-6 pt-20">
-      <h1 class="my-6 text-5xl font-extrabold">AcornMC Vote</h1>
-      <p>Opening Links</p>
-      <Loader2 class="animate-spin" />
+    <section class="mx-auto flex min-h-svh max-w-2xl flex-col items-center justify-center gap-4 px-4 py-20 text-center">
+      <h1 class="text-4xl font-extrabold sm:text-5xl">AcornMC Vote</h1>
+      <VoteLinks status={status.value} />
     </section>
   );
 });

@@ -100,4 +100,7 @@ export default component$(() => {
   );
 });
 
-export const head = generateHead({});
+export const head = generateHead({
+  title: 'World downloads | AcornMC',
+  description: 'Find download links for previous AcornMC worlds.',
+});

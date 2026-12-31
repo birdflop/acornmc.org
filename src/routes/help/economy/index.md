@@ -39,4 +39,4 @@ PvP arenas cost a one-time fee and can be of any reasonable size. This fee depen
 
 ## Warps
 
-Warps cost $50/day. Use /iwarp create [name] [days] to make a warp. You can renew a warp at any time. For more information, please visit our warps page.
+Warps cost $50 per day. Use `/iwarp create [name] [days]` to create a warp. You can renew it at any time.

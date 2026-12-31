@@ -11,7 +11,7 @@ title: Getting Started
 
 ## Ranks
 
-You obtain ranks on Acorn by voting. For a list of all ranks and their capabilities, please visit [the ranks page](/help/ranks). You can check your progress to a certain rank by typing `/votetotal`. You obtain a new rank at 10, 25, 50, 100, 250, 500, 1000, and 2000 votes.
+Vote to unlock new ranks and check your progress with `/votetotal`. The [ranks page](/ranks/) lists the votes and perks for each rank.
 
 `/vote` will provide you with 4 links. Click on them, provide your username, and submit your vote. Voting will give you 1 crate key, 1 vote point, and it will increase your vote total by 1. For more information on voting, [click here](/vote) to visit the voting page.
 
@@ -41,7 +41,7 @@ You can also make single-block locks with `/lock`. These blocks can be unlocked 
 
 If you choose to use both of these protection methods: please note that to add someone to a container, they must be added to both the claim and the lock. For a donation chest, players must be given at least containertrust permissions in the claim as well.
 
-For a more in-depth explanation on claims, please [click here](/help/preventing_grief).
+Read the [claims guide](/help/preventing_grief/) for more ways to protect your builds.
 
 ## Support
 
@@ -67,7 +67,7 @@ Our server is heavily centered around our community. Please join our Discord [he
 
 ### Suggestions
 
-You can make suggestions and view them through our GitHub. Please view our [suggestions page](/suggestions) for more information. Feel free to provide feedback on other suggestions!
+Read [how to suggest a change](/help/suggestions/) and give feedback on other players' ideas.
 
 ### Publicity
 
@@ -109,4 +109,4 @@ PvP arenas cost a one-time fee and can be of any reasonable size. This fee depen
 
 ### Warps
 
-Warps cost $50/day. Use `/iwarp create [name] [days]` to make a warp. You can renew a warp at any time. For more information, please visit our [warps page](/help/warps).
+Create a warp with `/iwarp create [name] [days]`. See [warp costs and renewals](/help/economy/#warps).

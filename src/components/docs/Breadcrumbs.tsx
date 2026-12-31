@@ -148,8 +148,17 @@ export const Breadcrumbs = component$<{ sideMenuOpen: Signal<boolean> }>(
           aria-label="Toggle documentation menu"
           aria-expanded={sideMenuOpen.value}
           aria-controls="docs-sidebar"
-          onClick$={() => {
+          onClick$={(event) => {
             sideMenuOpen.value = !sideMenuOpen.value;
+            // Keyboard users would otherwise tab past the menu, which precedes this button.
+            if (sideMenuOpen.value && event.detail === 0) {
+              requestAnimationFrame(() => {
+                if (sideMenuOpen.value)
+                  document
+                    .getElementById('docs-guide-search')
+                    ?.focus({ preventScroll: true });
+              });
+            }
           }}
         >
           <Book size={19} />

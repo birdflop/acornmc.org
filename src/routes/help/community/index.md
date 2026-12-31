@@ -9,7 +9,7 @@ Our server is heavily centered around our community. Please join our Discord to 
 
 ## Suggestions
 
-You can make suggestions and view them through our GitHub. Please view our suggestions page for more information. Feel free to provide feedback on other suggestions!
+Read [how to suggest a change](/help/suggestions/) and give feedback on other players' ideas.
 
 ## Publicity
 

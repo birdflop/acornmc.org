@@ -21,7 +21,7 @@ export default component$(() => {
     <QwikRouterProvider>
       <head>
         <meta charset="utf-8" />
-        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="manifest" href="/manifest.json" />
         <RouterHead />
       </head>
       <body lang="en" class="text-lum-text">
@@ -54,11 +54,7 @@ export function generateHead({
         content: description,
       },
       {
-        name: 'og:description',
-        content: description,
-      },
-      {
-        name: 'og:image',
+        property: 'og:image',
         content: image,
       },
       ...(head.meta ?? []),

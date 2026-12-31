@@ -394,4 +394,8 @@ export default component$(() => {
   );
 });
 
-export const head = generateHead({});
+export const head = generateHead({
+  title: 'Ranks | AcornMC',
+  description:
+    'See how many votes unlock each AcornMC rank and which commands and perks come with it.',
+});

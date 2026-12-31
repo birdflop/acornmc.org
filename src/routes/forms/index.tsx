@@ -132,4 +132,8 @@ export default component$(() => {
   );
 });
 
-export const head = generateHead({});
+export const head = generateHead({
+  title: 'Ban appeals and staff applications | AcornMC',
+  description:
+    'Find the AcornMC ban appeal form, the trainee application and guidance on what to include.',
+});

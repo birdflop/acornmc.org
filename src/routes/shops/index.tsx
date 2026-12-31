@@ -157,4 +157,8 @@ export default component$(() => {
   );
 });
 
-export const head = generateHead({});
+export const head = generateHead({
+  title: 'Shops | AcornMC',
+  description:
+    'Learn where to place a ChestShop sign and how to set prices, sell in bulk and combine buying and selling.',
+});

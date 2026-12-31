@@ -15,6 +15,9 @@ import { Acorn } from './Acorn';
 // Links used in multiple places, defined here to avoid duplication and potential inconsistencies
 export const discordLink = 'https://discord.gg/CRBQKYA';
 
+const desktopLink =
+  'lum-btn rounded-lum-2 lum-bg-transparent hover:lum-bg-nav-bg hidden sm:flex max-lg:px-2 max-lg:text-sm max-lg:[&>svg]:hidden';
+
 export default component$(() => {
   const loc = useLocation();
 
@@ -22,7 +25,7 @@ export default component$(() => {
     <Nav
       fixed
       nohamburger
-      colorClass="lum-grad-bg-nav-bg border-b-lum-border/10 shadow-lg nav text-white"
+      colorClass="lum-grad-bg-nav-bg border-b-lum-border/10 bg-bg/70! text-lum-text nav shadow-lg"
     >
       <Link
         q:slot="start"
@@ -40,46 +43,22 @@ export default component$(() => {
           <Loader2 size={16} class="animate-spin" />
         </div>
       </Link>
-      <Link
-        q:slot="end"
-        href="/vote"
-        class="lum-btn rounded-lum-2 lum-bg-transparent hover:lum-bg-nav-bg hidden sm:flex"
-      >
+      <Link q:slot="end" href="/vote" class={desktopLink}>
         <Vote size={20} /> Vote
       </Link>
-      <Link
-        q:slot="end"
-        href="/ranks"
-        class="lum-btn rounded-lum-2 lum-bg-transparent hover:lum-bg-nav-bg hidden sm:flex"
-      >
+      <Link q:slot="end" href="/ranks" class={desktopLink}>
         <Crown size={20} /> Ranks
       </Link>
-      <Link
-        q:slot="end"
-        href="/forms"
-        class="lum-btn rounded-lum-2 lum-bg-transparent hover:lum-bg-nav-bg hidden sm:flex"
-      >
+      <Link q:slot="end" href="/forms" class={desktopLink}>
         <Form size={20} /> Forms
       </Link>
-      <a
-        q:slot="end"
-        href="https://acorn.tebex.io/"
-        class="lum-btn rounded-lum-2 lum-bg-transparent hover:lum-bg-nav-bg hidden sm:flex"
-      >
+      <a q:slot="end" href="https://acorn.tebex.io/" class={desktopLink}>
         <HandCoins size={20} /> Donate
       </a>
-      <Link
-        q:slot="end"
-        href="/help"
-        class="lum-btn rounded-lum-2 lum-bg-transparent hover:lum-bg-nav-bg hidden sm:flex"
-      >
+      <Link q:slot="end" href="/help" class={desktopLink}>
         <Book size={20} /> Getting Started
       </Link>
-      <Link
-        q:slot="end"
-        href="/help/rules/"
-        class="lum-btn rounded-lum-2 lum-bg-transparent hover:lum-bg-nav-bg hidden sm:flex"
-      >
+      <Link q:slot="end" href="/help/rules/" class={desktopLink}>
         <Scale size={20} /> Rules
       </Link>
       <div q:slot="end" class="flex gap-2">

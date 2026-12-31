@@ -8,10 +8,10 @@ import Store from 'lucide-icons-qwik/icons/Store';
 import Users2 from 'lucide-icons-qwik/icons/Users2';
 import SiDiscord from 'simple-icons-qwik/icons/SiDiscord';
 import { discordLink } from '../Nav';
-import { Card } from './Why';
+import type { Card } from './Why';
 import { Birdflop } from '@luminescent/icons-qwik';
 
-export default [
+const whylist: Card[] = [
   {
     icon: Smile,
     title: 'Friendly Staff',
@@ -76,4 +76,6 @@ export default [
       },
     ],
   },
-] as Card[];
+];
+
+export default whylist;

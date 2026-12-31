@@ -1,14 +1,14 @@
-import { Component, component$ } from '@qwik.dev/core';
+import { type Component, component$ } from '@qwik.dev/core';
 import { Hoverable } from '@luminescent/ui-qwik';
 
 import whylist from './whylist';
 
 export type Card = {
-  icon: Component<any>;
+  icon: Component<{ size?: number }>;
   title: string;
   description: string;
   buttons?: {
-    icon: Component<any>;
+    icon: Component<{ size?: number }>;
     text: string;
     href: string;
   }[];
@@ -44,7 +44,7 @@ export default component$(() => {
             <p class="text-lum-text-secondary">{card.description}</p>
             {card.buttons && (
               <div class="mt-auto flex flex-wrap gap-2">
-                {card.buttons.map((button: any, j: number) => (
+                {card.buttons.map((button, j) => (
                   <a
                     key={j}
                     href={button.href}

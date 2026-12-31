@@ -1,45 +1,41 @@
-import { component$ } from '@qwik.dev/core';
+import { component$, useSignal } from '@qwik.dev/core';
 
-// @ts-expect-error vite-imagetools
-import Background from '~/components/images/vote.png?jsx&format=avif&w=1280;1920;2560;3840';
-// @ts-expect-error vite-imagetools
-import MCSL from '~/components/images/vote/mcsl.png?jsx&format=avif';
-// @ts-expect-error vite-imagetools
-import MCSO from '~/components/images/vote/mcso.png?jsx&format=avif';
-// @ts-expect-error vite-imagetools
-import MCMP from '~/components/images/vote/mcmp.png?jsx&format=avif';
-// @ts-expect-error vite-imagetools
-import TMCS from '~/components/images/vote/tmcs.png?jsx&format=avif';
+import Background from '~/components/images/vote.png?format=avif&w=1280;1920;2560;3840&jsx';
 import Gauge from 'lucide-icons-qwik/icons/Gauge';
 import Road from 'lucide-icons-qwik/icons/Road';
-import { voteLinks } from './all';
+import { VoteLinks } from '~/components/vote/VoteLinks';
+import { openVoteSites } from '~/components/vote/sites';
 import { generateHead } from '~/root';
 
 export default component$(() => {
+  const status = useSignal(
+    'Allow pop-ups to open all four tabs, or choose a site below.'
+  );
+
   return (
     <>
       <Background
         id="bg"
-        alt="Background"
+        alt=""
         class={{
           'fixed top-0 -z-10 h-[50lvh] w-lvw scale-105 overflow-hidden object-cover blur-none brightness-85 saturate-85 sepia-15 dark:opacity-50': true,
         }}
       />
       <section
-        class="relative flex min-h-[50svh] justify-center overflow-hidden"
+        class="relative flex min-h-[35svh] justify-center overflow-hidden"
         style={{
           '--lum-border-radius': '1.5rem',
         }}
       >
         <div
           id="hero"
-          class="flex w-full max-w-5xl flex-col items-center justify-center px-20 pt-18 text-gray-100 xl:max-w-6xl 2xl:max-w-7xl"
+          class="flex w-full max-w-5xl flex-col items-center justify-center px-4 pt-20 pb-8 text-gray-100 xl:max-w-6xl 2xl:max-w-7xl"
         >
           <div class="relative flex flex-col gap-4 xl:gap-8">
             <div class="absolute -inset-4 rounded-4xl blur-lg backdrop-blur-md" />
             <h1
               class={{
-                'text-center text-6xl font-extrabold drop-shadow-lg xl:text-7xl': true,
+                'text-center text-4xl font-extrabold drop-shadow-lg sm:text-6xl xl:text-7xl': true,
                 'animate-in fade-in motion-safe:slide-in-from-top-16 motion-safe:duration-600': true,
               }}
             >
@@ -55,84 +51,34 @@ export default component$(() => {
               for Acorn!
             </h1>
           </div>
-          <div class="mt-12 flex flex-wrap items-center justify-center gap-2">
-            <a
-              href="https://minecraft-server-list.com/server/413910/vote/"
-              target="_blank"
-              class="lum-btn xl:lum-btn-p-4 lum-grad-bg-lum-input-bg/20 animate-in fade-in motion-safe:slide-in-from-top-16 text-lg backdrop-blur-sm motion-safe:duration-800"
-            >
-              <MCSL height={24} width={24} class="h-6 w-auto" />
-              MCSL
-            </a>
-            <a
-              href="https://minecraftservers.org/vote/460247"
-              target="_blank"
-              class="lum-btn xl:lum-btn-p-4 lum-grad-bg-lum-input-bg/20 animate-in fade-in motion-safe:slide-in-from-top-16 text-lg backdrop-blur-sm motion-safe:duration-800"
-            >
-              <MCSO height={24} width={24} class="h-6 w-auto" />
-              MCSO
-            </a>
-            <a
-              href="https://minecraft-mp.com/server/174434/vote/"
-              target="_blank"
-              class="lum-btn xl:lum-btn-p-4 lum-grad-bg-lum-input-bg/20 animate-in fade-in motion-safe:slide-in-from-top-16 text-lg backdrop-blur-sm motion-safe:duration-800"
-            >
-              <MCMP height={24} width={24} class="h-6 w-auto" />
-              MCMP
-            </a>
-            <a
-              href="https://topminecraftservers.org/vote/29272"
-              target="_blank"
-              class="lum-btn xl:lum-btn-p-4 lum-grad-bg-lum-input-bg/20 animate-in fade-in motion-safe:slide-in-from-top-16 text-lg backdrop-blur-sm motion-safe:duration-800"
-            >
-              <TMCS height={24} width={24} class="h-6 w-auto" />
-              TMCS
-            </a>
-          </div>
-          <h1 class="mt-20 mb-2 flex items-center gap-2 text-2xl font-extrabold">
-            <Gauge size={32} />
-            Fast-vote
-          </h1>
-          <p class="text-lum-text-secondary">
-            Fast-vote will let you open all the vote sites at once in separate
-            tabs.
-            <br />
-            <span class="text-red-500">
-              You must allow pop-ups in your browser for it to function
-              properly.
-            </span>
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2">
-            <button
-              onClick$={() => {
-                for (const link of voteLinks) {
-                  window.open(link, '_blank');
-                }
-              }}
-              class="lum-btn xl:lum-btn-p-4 lum-grad-bg-lum-input-bg/20 animate-in fade-in motion-safe:slide-in-from-top-16 text-lg backdrop-blur-sm motion-safe:duration-800"
-            >
-              <Road size={32} />
-              Open vote sites
-            </button>
-          </div>
         </div>
       </section>
       <div class="bg-bg border-lum-border/10 border-t">
-        <section class="flex w-full justify-center gap-12 p-10 pt-20">
-          <div class="flex max-w-xl flex-col gap-6">
-            <h3 class="text-5xl font-extrabold">
+        <section class="mx-auto flex max-w-2xl flex-col items-center gap-4 px-4 pt-8 text-center">
+          <h2 class="flex items-center gap-2 text-2xl font-extrabold">
+            <Gauge size={32} />
+            Fast-vote
+          </h2>
+          <button
+            type="button"
+            onClick$={() => {
+              status.value = openVoteSites();
+            }}
+            class="lum-btn lum-grad-bg-lum-input-bg scroll-my-20 text-lg [@media(scripting:none)]:hidden"
+          >
+            <Road size={24} />
+            Open vote sites
+          </button>
+          <VoteLinks status={status.value} />
+        </section>
+        <section class="mx-auto grid max-w-7xl gap-12 px-5 py-12 sm:p-10 md:grid-cols-2 lg:pt-20">
+          <div class="flex flex-col gap-6">
+            <h2 class="text-4xl font-extrabold lg:text-5xl">
               Why{' '}
-              <span
-                class="text-transparent"
-                style={{
-                  background: 'linear-gradient(135deg, #3b74ff, #7AFFEA)',
-                  backgroundClip: 'text',
-                }}
-              >
+              <span class="bg-linear-to-br from-blue-700 to-cyan-800 bg-clip-text text-transparent dark:from-blue-400 dark:to-cyan-200">
                 vote?
               </span>
-            </h3>
+            </h2>
             <p class="text-lum-text-secondary">
               When you vote for Acorn, you are helping the community grow by
               pushing Acorn higher on the top server lists. When this happens,
@@ -151,8 +97,10 @@ export default component$(() => {
               times in one day. Vote using the buttons at the top of the page.
             </p>
           </div>
-          <div class="flex max-w-xl flex-col gap-6">
-            <h3 class="text-5xl font-extrabold">Voting problems?</h3>
+          <div class="flex flex-col gap-6">
+            <h2 class="text-4xl font-extrabold lg:text-5xl">
+              Voting problems?
+            </h2>
             <p class="text-lum-text-secondary">
               Sometimes voting sites may tell you that you have already voted
               today. This could be caused by either of the following:
@@ -204,4 +152,8 @@ export default component$(() => {
   );
 });
 
-export const head = generateHead({});
+export const head = generateHead({
+  title: 'Vote for Acorn | AcornMC',
+  description:
+    'Vote for AcornMC, learn about rewards and troubleshoot missing votes.',
+});

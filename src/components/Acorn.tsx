@@ -1,6 +1,8 @@
-import { component$ } from '@qwik.dev/core';
+import { component$, type SVGProps } from '@qwik.dev/core';
 
-export const Acorn = component$<any>(({ size, ...props }) => {
+type AcornProps = SVGProps<SVGSVGElement> & { size?: number };
+
+export const Acorn = component$<AcornProps>(({ size, ...props }) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

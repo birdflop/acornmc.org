@@ -3,11 +3,7 @@ import { Hoverable } from '@luminescent/ui-qwik';
 
 import testimonialslist from './testimonialslist';
 
-export type Card = {
-  icon: any;
-  title: string;
-  description: string;
-};
+export type Card = (typeof testimonialslist)[number];
 
 export default component$(() => {
   return (

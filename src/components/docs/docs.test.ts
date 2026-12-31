@@ -29,6 +29,25 @@ describe('static handbook compatibility', () => {
     }
   });
 
+  it('links from handbook pages to existing routes on the static site', () => {
+    const files = import.meta.glob('/src/routes/**/index.{md,mdx,tsx}');
+    const routes = new Set(
+      Object.keys(files).map((file) =>
+        file.replace('/src/routes', '').replace(/index\.[^.]+$/, '')
+      )
+    );
+    const missing: string[] = [];
+    for (const page of getDocsFeed().pages) {
+      for (const [, href] of page.markdown.matchAll(
+        /(?<!!)\[[^\]\n]*\]\((\/(?!\/)[^)\s]*)\)/g
+      )) {
+        const path = href.split(/[?#]/)[0].replace(/\/?$/, '/');
+        if (!routes.has(path)) missing.push(`${page.path} → ${href}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
   it('preserves website paths, extra buttons, and Markdown links', () => {
     const source = '[Grief](/help/preventing_grief/#claims)';
     const feed = buildDocsFeed({

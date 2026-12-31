@@ -4,6 +4,7 @@ import {
   $,
   useVisibleTask$,
   useOnDocument,
+  useOnWindow,
   type Signal,
 } from '@qwik.dev/core';
 import { type ContentMenu, Link, useLocation } from '@qwik.dev/router';
@@ -33,41 +34,34 @@ export const DocsSidebar = component$<{ sideMenuOpen: Signal<boolean> }>(
       }
     });
 
+    // Storage can be unavailable in private browsing. The menu must work without it.
     // oxlint-disable-next-line qwik/no-use-visible-task
     useVisibleTask$(() => {
       try {
-        const val = sessionStorage.getItem('docs-sidebar');
-        const savedScroll = !val || /null|NaN/.test(val) ? 0 : +val;
-        const el = document.getElementById('docs-sidebar');
-        if (el) {
-          el.scrollTop = savedScroll;
-        }
-
-        const handleResize = () => {
-          if (window.innerWidth >= 1024 && sideMenuOpen.value) {
-            sideMenuOpen.value = false;
-          }
-        };
-
-        window.addEventListener('resize', handleResize);
-
-        return () => {
-          window.removeEventListener('resize', handleResize);
-        };
-      } catch (err) {
-        console.error('Error loading sidebar scroll position:', err);
+        const position = Number(sessionStorage.getItem('docs-sidebar'));
+        const sidebar = document.getElementById('docs-sidebar');
+        if (sidebar && Number.isFinite(position)) sidebar.scrollTop = position;
+      } catch {
+        // Start at the top.
       }
     });
 
+    useOnWindow(
+      'resize',
+      $(() => {
+        if (window.innerWidth >= 1024) sideMenuOpen.value = false;
+      })
+    );
     useOnDocument(
-      'pointerdown',
+      ['pointerdown', 'focusin'],
       $((event) => {
-        if (!sideMenuOpen.value) return;
         if (
+          sideMenuOpen.value &&
           event.target instanceof Element &&
           !event.target.closest('#docs-sidebar, #docs-menu-toggle')
-        )
+        ) {
           sideMenuOpen.value = false;
+        }
       })
     );
     useOnDocument(
@@ -94,7 +88,7 @@ export const DocsSidebar = component$<{ sideMenuOpen: Signal<boolean> }>(
           </div>
           <div
             class={{
-              'lum-card lum-grad-bg-lum-card-bg/80 dark:lum-grad-bg-gray-900/50 lg:lum-bg-transparent absolute top-full left-0 mt-0 flex max-h-[calc(100dvh-15rem)] w-72 max-w-[calc(100vw-2rem)] gap-3 overflow-y-auto p-4 backdrop-blur-lg transition-all sm:max-h-[calc(100dvh-11rem)] lg:static lg:mt-0 lg:max-h-none lg:w-full lg:max-w-full lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-none lg:p-0 lg:backdrop-blur-none': true,
+              'lum-card lum-grad-bg-lum-card-bg/80 dark:lum-grad-bg-gray-900/50 lg:lum-bg-transparent absolute top-full left-0 mt-0 flex max-h-[calc(100dvh-15rem)] w-72 max-w-[calc(100vw-2rem)] gap-3 overflow-y-auto p-4 backdrop-blur-lg transition-[opacity,translate] sm:max-h-[calc(100dvh-11rem)] lg:static lg:mt-0 lg:max-h-none lg:w-full lg:max-w-full lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-none lg:p-0 lg:backdrop-blur-none': true,
               'pointer-events-none invisible -translate-y-2 opacity-0 lg:pointer-events-auto lg:visible lg:translate-y-0 lg:opacity-100':
                 !sideMenuOpen.value,
             }}
@@ -102,6 +96,7 @@ export const DocsSidebar = component$<{ sideMenuOpen: Signal<boolean> }>(
             <div class="flex items-center gap-3">
               <Search size={24} />
               <input
+                id="docs-guide-search"
                 type="search"
                 aria-label="Search player guides"
                 placeholder="Search guides..."

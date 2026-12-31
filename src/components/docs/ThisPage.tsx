@@ -1,4 +1,5 @@
-import { $, component$, useOnDocument, useSignal } from '@qwik.dev/core';
+import { component$, useSignal, useVisibleTask$ } from '@qwik.dev/core';
+import { trackOutline } from './outline';
 import { useContent, useLocation, useDocumentHead } from '@qwik.dev/router';
 import AlertCircle from 'lucide-icons-qwik/icons/AlertCircle';
 import Edit from 'lucide-icons-qwik/icons/Edit';
@@ -46,23 +47,14 @@ export const OnThisPage = component$(({ readOnly }: { readOnly?: boolean }) => {
 
   const editUrl = `https://github.com/birdflop/acornmc.org/tree/qwik-v2/src/routes/${githubEditRoute}`;
 
-  const useActiveItem = (itemIds: string[]) => {
-    const activeId = useSignal<string | null>(null);
-    useOnDocument(
-      'scroll',
-      $(() => {
-        const visible = itemIds.filter((id) => {
-          const element = document.getElementById(id);
-          return element && element.getBoundingClientRect().top <= 184;
-        });
-        activeId.value = visible.at(-1) || itemIds[0] || null;
-      })
-    );
-
-    return activeId;
-  };
-
-  const activeId = useActiveItem(contentHeadings.map((h) => h.id));
+  const ids = contentHeadings.map((h) => h.id);
+  const activeId = useSignal(ids[0]);
+  // oxlint-disable-next-line qwik/no-use-visible-task
+  useVisibleTask$(() =>
+    trackOutline(ids, (id) => {
+      activeId.value = id;
+    })
+  );
 
   return (
     <aside
@@ -77,6 +69,17 @@ export const OnThisPage = component$(({ readOnly }: { readOnly?: boolean }) => {
               <a
                 key={h.id}
                 href={`#${h.id}`}
+                onClick$={(event) => {
+                  // A link near the end can change the URL without a scroll or hashchange event.
+                  if (
+                    !event.metaKey &&
+                    !event.ctrlKey &&
+                    !event.shiftKey &&
+                    !event.altKey
+                  ) {
+                    activeId.value = h.id;
+                  }
+                }}
                 aria-current={activeId.value === h.id ? 'location' : undefined}
                 class={{
                   'lum-btn lum-bg-transparent text-left text-ellipsis whitespace-normal': true,
