@@ -1,6 +1,8 @@
 import { type ContentMenu } from '@qwik.dev/router';
 import { type MarkdownItems } from './types';
 
+export type GuideMenuState = 'closed' | 'keyboard' | 'pointer';
+
 const menuItemPriority: Record<string, number> = {
   'Getting Started': 1,
   Travel: 3,
@@ -81,4 +83,15 @@ export function searchGuides(markdownItems: MarkdownItems, query: string) {
       ([, a], [, b]) =>
         relevance(b) - relevance(a) || a.title.localeCompare(b.title)
     );
+}
+
+export function guideDestination(markdownItems: MarkdownItems, query: string) {
+  const title = query.trim().toLowerCase().replace(/\s+/g, ' ');
+  if (!title) return;
+  const results = searchGuides(markdownItems, title);
+  if (results.length === 1) return results[0][0];
+  const exact = results.filter(
+    ([, item]) => item.title.toLowerCase() === title
+  );
+  if (exact.length === 1) return exact[0][0];
 }

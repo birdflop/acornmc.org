@@ -5,7 +5,7 @@ import {
   parseDocsSources,
   buildDocsFeed,
 } from './feed';
-import { buildMenu, searchGuides } from './index';
+import { buildMenu, guideDestination, searchGuides } from './index';
 import { filterDocsAudience } from './docs-audience';
 import { markdownItems } from './guides';
 
@@ -133,6 +133,38 @@ ${source}`,
       '/help/support/',
       '/help/community/',
     ]);
+  });
+
+  it('opens a unique search or exact guide title on Enter without guessing', () => {
+    const guides = {
+      '/help/support/': { title: 'Support', keywords: 'chat /ticket' },
+      '/help/voice/': { title: 'Voice Chat', keywords: 'support' },
+    };
+    expect(guideDestination(guides, ' /ticket ')).toBe('/help/support/');
+    expect(guideDestination(guides, ' SUPPORT ')).toBe('/help/support/');
+    expect(guideDestination(guides, 'chat')).toBeUndefined();
+    expect(guideDestination(guides, 'unknown')).toBeUndefined();
+    expect(guideDestination(guides, '   ')).toBeUndefined();
+    expect(
+      guideDestination({ '/help/': { title: 'Home' } }, '')
+    ).toBeUndefined();
+  });
+
+  it('keeps duplicate titles open for the player to choose', () => {
+    const guides = {
+      '/help/voice/': { title: 'Voice Chat' },
+      '/help/other/': { title: 'Voice Chat settings' },
+    };
+    expect(guideDestination(guides, 'voice   CHAT')).toBe('/help/voice/');
+    expect(
+      guideDestination(
+        {
+          ...guides,
+          '/help/game/voice/': { title: 'Voice Chat' },
+        },
+        'voice chat'
+      )
+    ).toBeUndefined();
   });
 
   it('filters website sections while preserving fenced marker examples', () => {

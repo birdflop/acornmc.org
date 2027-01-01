@@ -8,7 +8,7 @@ import {
 } from '@qwik.dev/core';
 import { type ContentMenu, Link, useLocation } from '@qwik.dev/router';
 import { createBreadcrumbs } from '~/components/docs/SideBar';
-import { buildMenu } from '.';
+import { buildMenu, type GuideMenuState } from '.';
 import { markdownItems } from './guides';
 import ChevronDown from 'lucide-icons-qwik/icons/ChevronDown';
 import ChevronRight from 'lucide-icons-qwik/icons/ChevronRight';
@@ -46,7 +46,10 @@ const BreadcrumbItem = component$<{
   return (
     <div
       ref={container}
-      class="flex min-w-0 items-center gap-1"
+      class={{
+        'flex min-w-0 items-center gap-1': true,
+        'shrink-0': !!home,
+      }}
       onKeyDown$={(event) => {
         if (event.key === 'Escape' && opened.value) {
           opened.value = false;
@@ -68,6 +71,7 @@ const BreadcrumbItem = component$<{
       <Link
         href={item.href}
         aria-label={home ? 'Documentation home' : undefined}
+        title={home ? undefined : item.text}
         aria-current={current ? 'page' : undefined}
         class={{
           'lum-btn rounded-lum-1 min-w-0 text-sm whitespace-normal': true,
@@ -75,7 +79,7 @@ const BreadcrumbItem = component$<{
           'lum-grad-bg-lum-accent/30': !!current,
         }}
       >
-        {home ? <Home size={19} /> : item.text}
+        {home ? <Home size={19} /> : <span class="truncate">{item.text}</span>}
       </Link>
       {choices.length > 0 && (
         <>
@@ -100,7 +104,7 @@ const BreadcrumbItem = component$<{
             hidden={!opened.value}
             style={{ display: opened.value ? undefined : 'none' }}
             aria-labelledby={`${id}-toggle`}
-            class="lum-card lum-grad-bg-lum-card-bg absolute top-full left-0 mt-2 max-h-[min(24rem,60dvh)] w-80 max-w-[calc(100vw-2rem)] overflow-y-auto p-2 shadow-xl"
+            class="lum-card lum-grad-bg-lum-card-bg absolute top-full left-0 mt-2 max-h-[min(24rem,var(--docs-menu-height))] w-80 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain p-2 shadow-xl"
           >
             {choices.map((choice) => (
               <Link
@@ -126,8 +130,8 @@ const BreadcrumbItem = component$<{
   );
 });
 
-export const Breadcrumbs = component$<{ sideMenuOpen: Signal<boolean> }>(
-  ({ sideMenuOpen }) => {
+export const Breadcrumbs = component$<{ menuState: Signal<GuideMenuState> }>(
+  ({ menuState }) => {
     const { url } = useLocation();
     const pathname = `${url.pathname.replace(/\/$/, '')}/`;
     const menuItems = buildMenu(markdownItems);
@@ -138,7 +142,7 @@ export const Breadcrumbs = component$<{ sideMenuOpen: Signal<boolean> }>(
 
     return (
       <nav
-        class="lum-card lum-grad-bg-lum-card-bg/80 dark:lum-grad-bg-gray-900/50 lum-btn-p-2 fixed top-24 left-4 z-50 w-fit max-w-[calc(100vw-2rem)] flex-row items-center gap-1 p-2 text-sm backdrop-blur-lg lg:left-[calc(100%/6+4rem)] lg:max-w-[calc(100vw-24rem)]"
+        class="lum-card lum-grad-bg-lum-card-bg/80 dark:lum-grad-bg-gray-900/50 lum-btn-p-2 fixed top-[var(--docs-top)] left-4 z-50 w-fit max-w-[calc(100vw-2rem)] flex-row items-center gap-1 p-2 text-sm backdrop-blur-lg lg:left-[calc(100%/6+4rem)] lg:max-w-[calc(100vw-24rem)]"
         aria-label="Breadcrumb"
       >
         <button
@@ -146,24 +150,16 @@ export const Breadcrumbs = component$<{ sideMenuOpen: Signal<boolean> }>(
           type="button"
           class="lum-btn lum-bg-transparent rounded-lum-1 shrink-0 p-2 lg:hidden"
           aria-label="Toggle documentation menu"
-          aria-expanded={sideMenuOpen.value}
+          aria-expanded={menuState.value !== 'closed'}
           aria-controls="docs-sidebar"
           onClick$={(event) => {
-            sideMenuOpen.value = !sideMenuOpen.value;
-            // Keyboard users would otherwise tab past the menu, which precedes this button.
-            if (sideMenuOpen.value && event.detail === 0) {
-              requestAnimationFrame(() => {
-                if (sideMenuOpen.value)
-                  document
-                    .getElementById('docs-guide-search')
-                    ?.focus({ preventScroll: true });
-              });
-            }
+            if (menuState.value !== 'closed') menuState.value = 'closed';
+            else menuState.value = event.detail === 0 ? 'keyboard' : 'pointer';
           }}
         >
           <Book size={19} />
         </button>
-        <div class="flex min-w-0 flex-wrap items-center gap-1">
+        <div class="flex min-w-0 items-center gap-1 lg:flex-wrap">
           <BreadcrumbItem
             home
             item={{ text: 'Documentation', href: '/help/' }}
